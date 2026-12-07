@@ -17,6 +17,7 @@ Uses free images from [rawpixel](https://www.rawpixel.com/) and [Google Fonts](h
 
 * The border is drawn over the photo converted for the display, with an optional random quote (semicolon separated list in `quotes`).
 * Set `random_border=0` and pick `border` to always use the same one.
+* With ePiframe 2.2 or newer the border and the quote fit inside the display safe margins (*Settings → Display → Calibrate display margins*), so a frame's mount doesn't hide them.
 
 ## Installation
 
