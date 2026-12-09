@@ -61,11 +61,12 @@ class Plugin(PluginBase):
             image = source.copy()
         mode = image.mode  # black & white photos stay black & white
         image = self.upright(image, photo, back=False).convert("RGBA")
-        self.paste_border(image, border)
+        area = safe_area(photo, image.size)  # the border goes around it
+        self.paste_border(image, border, area)
         image = image.convert(mode)
         quotes = [q for q in self.config.get("quotes").split(QUOTES_DELIMITER) if q]
         if quotes:
-            self.draw_quote(image, random.choice(quotes), BORDERS[border])
+            self.draw_quote(image, random.choice(quotes), BORDERS[border], area)
         self.upright(image, photo, back=True).save(photo.path)
 
     def pick_border(self) -> str:
@@ -83,20 +84,28 @@ class Plugin(PluginBase):
             Image.Transpose.ROTATE_90 if turn_left else Image.Transpose.ROTATE_270
         )
 
-    def paste_border(self, image: Image.Image, border: str) -> None:
+    def paste_border(
+        self, image: Image.Image, border: str, area: tuple[int, int, int, int]
+    ) -> None:
         path = self.path / BORDERS_DIR / f"{border}.png"  # self.path: plugin folder
+        left, top, right, bottom = area
         with Image.open(path) as source:
-            frame = source.convert("RGBA").resize(image.size)
-        image.paste(frame, (0, 0), frame)  # the border's alpha is the mask
+            frame = source.convert("RGBA").resize((right - left, bottom - top))
+        image.paste(frame, (left, top), frame)  # the border's alpha is the mask
 
     def draw_quote(
-        self, image: Image.Image, quote: str, position: tuple[float, float]
+        self,
+        image: Image.Image,
+        quote: str,
+        position: tuple[float, float],
+        area: tuple[int, int, int, int],
     ) -> None:
         color = self.config.get("font_color")
         outline = COLORS[1 - COLORS.index(color)]
         font = ImageFont.truetype(str(self.path / FONT), self.config.getint("font"))
+        left, top, right, bottom = area
         ImageDraw.Draw(image).text(
-            (position[0] * image.width, position[1] * image.height),
+            (left + position[0] * (right - left), top + position[1] * (bottom - top)),
             quote,
             anchor="mm",  # centered at the position
             font=font,
@@ -104,3 +113,10 @@ class Plugin(PluginBase):
             stroke_width=STROKE_WIDTH,
             stroke_fill=ImageColor.getcolor(outline, image.mode),
         )
+
+
+def safe_area(photo: PhotoFile, size: tuple[int, int]) -> tuple[int, int, int, int]:
+    """(left, top, right, bottom) of the upright photo of ``size`` that the frame's
+    mount doesn't hide: the safe margins of ePiframe 2.2+, the whole photo before."""
+    margins = getattr(photo, "margins", None)
+    return margins.bounds(size) if margins is not None else (0, 0, *size)
