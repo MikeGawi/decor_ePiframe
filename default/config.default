@@ -1,11 +1,11 @@
 [General]
 
-# Set 1 to enable plugin, 0 to disable.
-# Default: 0 (disabled)
+# Enable the plugin.
+# Default: 0 (off)
 is_enabled=0
 
 # Show random border.
-# Default: 1 (enabled)
+# Default: 1 (on)
 random_border=1
 
 # Show only selected border.
