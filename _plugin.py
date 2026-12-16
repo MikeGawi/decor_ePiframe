@@ -66,12 +66,13 @@ class Plugin(PluginBase):
         image = image.convert(mode)
         quotes = [q for q in self.config.get("quotes").split(QUOTES_DELIMITER) if q]
         if quotes:
-            self.draw_quote(image, random.choice(quotes), BORDERS[border], area)
+            quote = random.choice(quotes)  # noqa: S311 (not for security)
+            self.draw_quote(image, quote, BORDERS[border], area)
         self.upright(image, photo, back=True).save(photo.path)
 
     def pick_border(self) -> str:
         if bool(self.config.getint("random_border")):
-            return random.choice(list(BORDERS))
+            return random.choice(list(BORDERS))  # noqa: S311 (not for security)
         return self.config.get("border")
 
     @staticmethod
