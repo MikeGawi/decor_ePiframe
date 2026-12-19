@@ -1,6 +1,6 @@
-<img align="right" src="https://github.com/MikeGawi/decor_ePiframe/blob/master/assets/bord.gif" width="400">
-
 # Decor_ePiframe
+
+<img align="right" src="https://github.com/MikeGawi/decor_ePiframe/blob/master/assets/bord.gif" width="400">
 
 <img src="https://raw.githubusercontent.com/MikeGawi/decor_ePiframe/badges/tests.svg" alt="tests"> <img src="https://raw.githubusercontent.com/MikeGawi/decor_ePiframe/badges/coverage.svg" alt="coverage"> <img src="https://raw.githubusercontent.com/MikeGawi/decor_ePiframe/badges/ruff.svg" alt="ruff"> <img src="https://raw.githubusercontent.com/MikeGawi/decor_ePiframe/badges/mypy.svg" alt="mypy"> <img src="https://raw.githubusercontent.com/MikeGawi/decor_ePiframe/badges/epiframe.svg" alt="ePiframe">
 
@@ -9,6 +9,8 @@ Displays decorative borders with quotes on [ePiframe](https://github.com/MikeGaw
 This plugin has been created with [ePiframe_plugin](https://github.com/MikeGawi/ePiframe_plugin) template.
 
 Uses free images from [rawpixel](https://www.rawpixel.com/) and [Google Fonts](https://fonts.google.com/) font.
+
+<br clear="right">
 
 ## Requirements
 
